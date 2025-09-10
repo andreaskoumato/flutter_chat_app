@@ -1,3 +1,5 @@
+import 'package:chatapp/widgets/chat_message.dart';
+import 'package:chatapp/widgets/new_message.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
@@ -19,7 +21,12 @@ class ChatScreen extends StatelessWidget {
             color: Theme.of(context).colorScheme.primary,)
         ],
       ),
-      body: const Center(child: Text('Logged In'),),
+      body: Column(
+        children: [
+          Expanded(child: const ChatMessages()) ,
+          NewMessage(),
+        ],
+      ),
     );
   }
   
